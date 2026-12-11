@@ -3,72 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>דשבורד</title>
-<meta name="theme-color" content="#1f4e8c">
+<title>דשבורד היסעים</title>
+<meta name="theme-color" content="#0b1430">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="דשבורד">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="tlv-180.png">
-<link rel="icon" type="image/png" href="tlv-192.png">
+<link rel="manifest" href="manifest.json?v=3">
+<link rel="apple-touch-icon" href="tlv-180.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="tlv-192.png?v=3">
+<link rel="preload" as="image" href="hero-3840.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="start-1320x2868.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="start-1290x2796.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="start-1206x2622.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="start-1179x2556.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="start-1170x2532.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="start-1284x2778.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="start-1125x2436.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="start-1242x2688.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="start-828x1792.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="start-750x1334.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="start-1640x2360.jpg">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="start-2048x2732.jpg">
 <style>
-  html, body { margin: 0; height: 100%; background: #1f4e8c; overflow: hidden; }
-  body { padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; display: flex; flex-direction: column; }
-  body.ready { background: #f4f5f7; }
-  iframe { flex: 1; width: 100%; border: 0; display: block; opacity: 0; transition: opacity .25s; }
-  body.ready iframe { opacity: 1; }
-  .splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-    color: #fff; font: 600 18px/1.4 -apple-system, "Segoe UI", Arial, sans-serif; text-align: center; padding: 24px; transition: opacity .3s; }
-  .splash img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
-  .spin { width: 34px; height: 34px; border: 4px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: s 1s linear infinite; }
-  @keyframes s { to { transform: rotate(360deg); } }
-  body.ready .splash { opacity: 0; pointer-events: none; }
-  .msg { display: none; max-width: 320px; font-weight: 500; font-size: 16px; }
-  .msg button { margin-top: 14px; min-height: 48px; padding: 0 26px; border: 0; border-radius: 12px; background: #fff; color: #1f4e8c; font: inherit; font-weight: 700; }
-  .msg input { width: 100%; box-sizing: border-box; margin-top: 12px; min-height: 46px; border-radius: 10px; border: 0; padding: 0 12px; font: inherit; direction: ltr; }
+  html, body { margin: 0; height: 100%; background: #0b1430; overflow: hidden; }
+  body { display: flex; flex-direction: column; font-family: -apple-system, "Segoe UI", Arial, sans-serif; }
+  iframe { flex: 1; width: 100%; border: 0; display: block; background: #eef1f6; }
+
+  /* מסך פתיחה במסך מלא */
+  .splash { position: fixed; inset: 0; z-index: 5; overflow: hidden; background: #0b1430; transition: opacity .7s ease, transform .9s ease; }
+  .splash img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
+    opacity: 0; transition: opacity .9s ease; animation: kb 9s ease-in-out forwards; }
+  .splash img.in { opacity: 1; }
+  @keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+  @media (orientation: portrait) {
+    .splash img { animation: pan 7s ease-in-out forwards; }
+    @keyframes pan { from { object-position: 26% 50%; transform: scale(1.04); } to { object-position: 66% 50%; transform: scale(1); } }
+  }
+  .splash::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(5,9,22,.25) 0%, rgba(5,9,22,0) 25%, rgba(5,9,22,0) 55%, rgba(5,9,22,.82) 100%); }
+  .cap { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(34px + env(safe-area-inset-bottom)); text-align: center; color: #fff; padding: 0 24px; }
+  .cap h1 { margin: 0; font-size: clamp(26px, 6vw, 44px); font-weight: 800; letter-spacing: .3px; text-shadow: 0 2px 18px rgba(0,0,0,.5);
+    opacity: 0; transform: translateY(10px); animation: rise .9s .35s cubic-bezier(.2,.7,.2,1) forwards; }
+  .cap p { margin: 6px 0 18px; font-size: clamp(14px, 3.4vw, 18px); opacity: 0; animation: rise .9s .55s cubic-bezier(.2,.7,.2,1) forwards; color: rgba(255,255,255,.85); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .prog { width: min(220px, 60vw); height: 4px; margin: 0 auto; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 35%; border-radius: 99px; background: linear-gradient(90deg, #60a5fa, #c084fc); animation: load 1.3s ease-in-out infinite; }
+  @keyframes load { 0% { transform: translateX(160%); } 100% { transform: translateX(-300%); } }
+  body.ready .splash { opacity: 0; transform: scale(1.03); pointer-events: none; }
+  .msg { display: none; max-width: 340px; margin: 0 auto; font-size: 16px; line-height: 1.45; }
+  .msg button { margin-top: 14px; min-height: 48px; padding: 0 26px; border: 0; border-radius: 12px; background: #fff; color: #0b1430; font: inherit; font-weight: 700; }
+  .msg input { width: 100%; box-sizing: border-box; margin-top: 12px; min-height: 48px; border-radius: 12px; border: 0; padding: 0 12px; font: inherit; direction: ltr; }
   body.slow .msg { display: block; }
-  body.slow .spin { display: none; }
+  body.slow .prog, body.slow .cap p { display: none; }
+  @media (prefers-reduced-motion: reduce) { .splash img, .cap h1, .cap p { animation: none !important; opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
 <div class="splash" aria-live="polite">
-  <img src="tlv-180.png" alt="">
-  <div>דשבורד היסעים</div>
-  <div class="spin" aria-label="טוען"></div>
-  <div class="msg" id="msg"></div>
+  <img id="bg" src="hero-3840.jpg" alt="" decoding="async" fetchpriority="high">
+  <div class="cap">
+    <h1>דשבורד היסעים</h1>
+    <p>תל אביב-יפו · מינהל החינוך</p>
+    <div class="prog"><i></i></div>
+    <div class="msg" id="msg"></div>
+  </div>
 </div>
 <iframe id="app" title="דשבורד היסעים"></iframe>
 <script>
   // כתובת הדשבורד ב-Apps Script. מפתח הגישה לא נשמר כאן (הקובץ ציבורי):
-  // הוא מגיע פעם אחת בקישור (#k=...) ונשמר בטלפון.
+  // הוא מגיע פעם אחת בקישור (#k=...) ונשמר במכשיר.
   var APP_URL = 'https://script.google.com/macros/s/AKfycbz6B5SryaSjjKP5c3DlyK55bhqg-iJS84zBMemGq2S_W3UKKbObbpqoQ0ZMw69VhKu0fA/exec';
   var STORE = 'dash_key';
+  var MIN_SPLASH = 1800; // לפחות כמעט שתי שניות של תמונה
+  var t0 = Date.now();
 
   var frame = document.getElementById('app');
   var msg = document.getElementById('msg');
+  var bg = document.getElementById('bg');
+  if (bg.complete && bg.naturalWidth) bg.classList.add('in'); else bg.addEventListener('load', function () { bg.classList.add('in'); });
 
   function getStored() { try { return localStorage.getItem(STORE) || ''; } catch (e) { return ''; } }
   function store(k) { try { localStorage.setItem(STORE, k); } catch (e) {} }
-  function extractKey(text) {
-    var m = String(text || '').match(/(?:[?#&]k=)?([a-f0-9]{32})/i);
-    return m ? m[1].toLowerCase() : '';
-  }
+  function extractKey(text) { var m = String(text || '').match(/(?:[?#&]k=)?([a-f0-9]{32})/i); return m ? m[1].toLowerCase() : ''; }
   function slow(html) { msg.innerHTML = html; document.body.classList.add('slow'); }
+  function ready() { var w = Math.max(0, MIN_SPLASH - (Date.now() - t0)); setTimeout(function () { document.body.classList.add('ready'); }, w); }
 
   function askKey() {
     slow('בפעם הראשונה צריך להדביק כאן את הקישור לדשבורד שקיבלת (או רק את הקוד שבסופו).' +
-         '<input id="k" placeholder="הדבקה כאן" autocomplete="off">' +
-         '<br><button id="ok">כניסה</button>');
+         '<input id="k" placeholder="הדבקה כאן" autocomplete="off"><br><button id="ok">כניסה</button>');
     document.getElementById('ok').onclick = function () {
-      var k = extractKey(document.getElementById('k').value);
-      if (!k) { alertBad(); return; }
+      var i = document.getElementById('k'), k = extractKey(i.value);
+      if (!k) { i.value = ''; i.placeholder = 'זה לא נראה כמו הקישור. נסה שוב'; return; }
       store(k); location.reload();
     };
-  }
-  function alertBad() {
-    var i = document.getElementById('k'); i.value = ''; i.placeholder = 'זה לא נראה כמו הקישור. נסה שוב';
   }
 
   var key = extractKey(location.hash) || getStored();
@@ -79,7 +108,7 @@
   } else if (!navigator.onLine) {
     slow('אין חיבור לאינטרנט. כשהחיבור יחזור, לוחצים על "לנסות שוב".<br><button onclick="location.reload()">לנסות שוב</button>');
   } else {
-    frame.onload = function () { document.body.classList.add('ready'); };
+    frame.onload = ready;
     frame.src = APP_URL + '?k=' + encodeURIComponent(key);
     setTimeout(function () {
       if (!document.body.classList.contains('ready'))
