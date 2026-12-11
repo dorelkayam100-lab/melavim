@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#1558C0",
-  "background_color": "#1558C0",
+  "background_color": "#0b1430",
   "icons": [
     { "src": "bus2-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "bus2-512.png", "sizes": "512x512", "type": "image/png" },
