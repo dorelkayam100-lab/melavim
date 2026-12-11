@@ -4,15 +4,28 @@
   "description": "דשבורד המחלקה להיסעים, תל אביב-יפו",
   "lang": "he",
   "dir": "rtl",
-  "id": "./",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#0b1430",
   "background_color": "#0b1430",
   "icons": [
-    { "src": "tlv2-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "tlv2-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "tlv2-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "tlv2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "tlv2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "tlv2-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
