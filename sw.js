@@ -1,6 +1,6 @@
 // שומר את המעטפת בזיכרון, כדי שהאפליקציה תיפתח גם כשהקליטה חלשה
-const CACHE = 'melavim-v3';
-const FILES = ['./', './index.html', './manifest.json', './bus-180.png', './bus-192.png', './bus-512.png', './hero.jpg'];
+const CACHE = 'melavim-v4';
+const FILES = ['./', './index.html', './manifest.json', './bus2-180.png', './bus2-192.png', './bus2-512.png', './hero.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
